@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Shield Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>🛡 Cyber Shield Scanner</h2>
+    <a href="/logs">Logs</a>
+</div>
+
+<div class="container">
+    <h1>Threat Intelligence URL Scanner</h1>
+    <p>Scan URLs for phishing threats in real-time</p>
+
+    <form method="POST">
+        <input type="text" name="url" placeholder="Enter suspicious URL..." required>
+        <button type="submit">Scan Now</button>
+    </form>
+
+    {% if result %}
+    <div class="result {{ result.color }}">
+        <h2>{{ result.status }}</h2>
+        <p><strong>URL:</strong> {{ result.url }}</p>
+        <p><strong>Risk Score:</strong> {{ result.score }}</p>
+
+        <ul>
+            {% for r in result.reasons %}
+            <li>{{ r }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
